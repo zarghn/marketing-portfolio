@@ -1,40 +1,33 @@
-# Refinement Floor — Digital Marketing Portfolio
+# Refinement Floor
 
-Interactive 3D office cubicle and digital marketing portfolio for **Zahra Qorbany** (Digital Marketing Manager, Brand Strategist & Head of Marketing), inspired by the visual world of *Severance*.
+An interactive 3D office scene and digital marketing portfolio inspired by the visual world of *Severance*.
 
-Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Three.js**, and **Lenis**.
+<!-- وقتی لینک Vercel آماده شد، این خط رو از حالت کامنت دربیار و لینکت رو بذار -->
+<!-- **Live:** [your-domain.vercel.app](https://your-domain.vercel.app) -->
 
-## Highlights
+<!-- بعد از گرفتن یک اسکرین‌شات از صفحه اول، می‌تونی عکس رو اینجا بذاری -->
+<!-- ![Preview](./public/preview.png) -->
 
-- **Procedural 3D Cubicle (Three.js):** Four-desk pinwheel office with baked shadows, live wall clock, procedural carpet/fabric bump maps, PMREM softbox reflections, and animated CRT screens.
-- **Scroll-to-Desk Journey:** Smooth camera transition from an isometric overview down into the CRT monitor, paired with an interactive floating-numbers mini-game.
-- **Executive Marketing Portfolio:** Focused on full-funnel strategy, brand positioning, 360° campaigns, media planning, 3 leadership scopes (`Digital Marketing Manager`, `Brand Manager`, `Head of Marketing`), and a filterable 10-document deliverable playbook (`DOC-01`–`DOC-10`).
-- **Performance First:** Delta-time normalized loops, visibility-change pausing, cached scroll offsets, auto-idling hero particle canvas, and full WebGL resource disposal for React Strict Mode.
+## Overview
 
-## Stack
+The experience opens on a procedural Three.js cubicle floor with an interactive number-sorting prompt. Scrolling or clicking the CRT monitor transitions the camera directly into my digital marketing portfolio—covering strategy, brand positioning, campaign architecture, leadership scopes, and a filterable 10-document deliverable playbook.
 
-- **Framework:** Next.js 16 (App Router + Turbopack)
-- **UI:** React 19, TypeScript 5.8, Tailwind CSS v4 (`@theme` tokens), Lucide Icons
-- **3D & Motion:** Three.js (`SRGBColorSpace` + physical lighting), Lenis Smooth Scroll
-- **CI:** GitHub Actions (`typecheck` + `lint` + `build`)
+## Built With
 
-## Running Locally
+- **Next.js 16** (App Router) & **React 19**
+- **TypeScript** & **Tailwind CSS v4**
+- **Three.js** (procedural geometry, baked shadows, custom canvas CRT & bump textures)
+- **Lenis** (smooth scrolling inside the portfolio overlay)
+
+## Architecture
+
+- `src/lib/three/` — Scene controller, procedural cubicle builder, and canvas textures (isolated from React state with full GPU resource disposal).
+- `src/components/stage/` — 3D stage HUD and GPU-projected floating digits layer.
+- `src/components/portfolio/` — Particle canvas headline, scroll-driven story, horizontal proof track, filterable deliverables playbook, and career elevator.
+- `src/data/marketing.ts` — Typed portfolio content and deliverable catalog.
+
+## Local Setup
 
 ```bash
 npm install
 npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-## Build & Checks
-
-```bash
-npm run typecheck
-npm run lint
-npm run build
-```
-
-## Deploying
-
-Push to GitHub and import the repository in [Vercel](https://vercel.com) — Next.js 16 is detected automatically with zero extra config.
