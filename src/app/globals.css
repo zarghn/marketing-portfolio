@@ -1,0 +1,513 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-bricolage), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, Consolas, monospace;
+  --font-display: var(--font-plex-condensed), "Arial Narrow", system-ui, sans-serif;
+
+  --color-floor: #050806;
+  --color-surface: #0d1615;
+  --color-surface-2: #132220;
+  --color-slate-deep: #16242b;
+  --color-glow: #b9ffd9;
+  --color-sage: #a9d0bc;
+  --color-pale: #c4d0da;
+  --color-ink: #0f1e1c;
+  --color-muted: #a9bcc0;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --side: max(20px, calc((100% - 1140px) / 2));
+    --vh: 100dvh;
+  }
+
+  html,
+  body {
+    height: 100%;
+    background: #050806;
+    color: #e9f1ea;
+    text-rendering: optimizeLegibility;
+  }
+
+  [hidden]:not([hidden="until-found" i]) {
+    display: none !important;
+  }
+}
+
+/* Stage visual overlays */
+.stage-canvas {
+  filter: saturate(0.95) contrast(1.04);
+}
+
+.stage-vignette {
+  background: radial-gradient(
+    ellipse at 50% 46%,
+    rgba(0, 0, 0, 0) 34%,
+    rgba(2, 8, 5, 0.78) 100%
+  );
+}
+
+.stage-grain {
+  opacity: 0.065;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Cinematic letterbox on widescreen viewports */
+.letterbox {
+  height: 0;
+  transition: height 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-aspect-ratio: 6/5) {
+  .letterbox {
+    height: 3.6vh;
+  }
+  .hud-top-safe {
+    padding-top: calc(18px + 3.6vh);
+  }
+  .hud-bottom-safe {
+    padding-bottom: calc(14px + 3.6vh);
+  }
+}
+
+/* Floating digits & ripple */
+.digit-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 14px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 28px;
+  line-height: 1;
+  will-change: transform, opacity;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.digit-btn span {
+  display: block;
+  transition:
+    transform 0.26s cubic-bezier(0.2, 0.85, 0.2, 1),
+    opacity 0.45s ease,
+    color 0.2s;
+  text-shadow:
+    0 0 8px rgba(215, 255, 232, 0.95),
+    0 0 22px rgba(110, 255, 180, 0.48);
+}
+
+.digit-btn:hover span,
+.digit-btn:focus-visible span {
+  transform: scale(1.48);
+  color: #b9ffd9;
+  text-shadow:
+    0 0 12px rgba(255, 255, 255, 1),
+    0 0 28px rgba(130, 255, 195, 0.85);
+}
+
+.digit-btn.got {
+  pointer-events: none !important;
+  transition: transform 0.68s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.digit-btn.got span {
+  transform: scale(1.85);
+  opacity: 0;
+  transition:
+    transform 0.68s ease,
+    opacity 0.24s 0.44s ease;
+}
+
+.digit-ripple {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  border: 1.5px solid #b9ffd9;
+  box-shadow: 0 0 14px rgba(185, 255, 217, 0.6);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.35);
+  opacity: 0.9;
+  animation: digitRipple 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes digitRipple {
+  to {
+    transform: translate(-50%, -50%) scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes ledBreath {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes pfPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(185, 255, 217, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(185, 255, 217, 0);
+  }
+}
+
+@keyframes cueBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.animate-led {
+  animation: ledBreath 2.6s ease-in-out infinite;
+}
+
+.animate-pf-pulse {
+  animation: pfPulse 1.3s ease-out 3;
+}
+
+.animate-cue-bob {
+  animation: cueBob 2s ease-in-out infinite;
+}
+
+/* Portfolio internal scrollbar */
+.pf-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(169, 208, 188, 0.35) transparent;
+}
+.pf-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.pf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.pf-scroll::-webkit-scrollbar-thumb {
+  background: rgba(169, 208, 188, 0.28);
+  border-radius: 99px;
+}
+.pf-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(169, 208, 188, 0.5);
+}
+
+/* Hero ceiling grid */
+.pf-ceil-grid {
+  transform-origin: 50% 0;
+  transform: rotateX(-56deg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='150'%3E%3Cpath d='M0 0H220V150H0z' fill='none' stroke='%23c4d0da' stroke-opacity='.22' stroke-width='2'/%3E%3Crect x='50' y='42' width='120' height='66' fill='%23eef6f4' fill-opacity='.55'/%3E%3C/svg%3E");
+}
+
+/* Scroll story micro-animations */
+.pf-step {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(34px);
+  transition:
+    opacity 0.42s ease,
+    transform 0.52s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0.42s;
+}
+
+.pf-step.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.pf-strike::after {
+  content: "";
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  top: 56%;
+  height: 0.09em;
+  background: #a9d0bc;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pf-step.on .pf-strike::after {
+  transform: scaleX(1);
+  transition: transform 0.6s 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pf-design-tag {
+  transform: translate(70px, 46px);
+  transition: transform 0.8s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pf-step.on .pf-design-tag {
+  transform: none;
+}
+
+.pf-step.on .pf-wave-char {
+  animation: pfWave 1.2s ease-in-out calc(var(--n) * 0.065s) 2;
+}
+
+@keyframes pfWave {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-0.2em) rotate(-6deg);
+  }
+}
+
+.pf-ship {
+  transform: translateX(-60vw) skewX(-16deg);
+  text-shadow:
+    -0.05em 0 rgba(196, 208, 218, 0.3),
+    -0.1em 0 rgba(196, 208, 218, 0.12);
+}
+
+.pf-step.on .pf-ship {
+  transform: none;
+  transition: transform 0.65s 0.1s cubic-bezier(0.15, 0.9, 0.2, 1);
+}
+
+.pf-toast {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.pf-step.on .pf-toast {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s 0.65s ease,
+    transform 0.4s 0.65s ease;
+}
+
+.pf-code {
+  width: 0;
+  border-right: 0.07em solid;
+}
+
+.pf-step.on .pf-code {
+  width: 7.4ch;
+  transition: width 0.9s 0.25s steps(7);
+}
+
+/* Proof carousel SVG motion states */
+.pf-slide {
+  opacity: 0.45;
+  transform: scale(0.94);
+  transition:
+    opacity 0.4s,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+
+.pf-slide.on {
+  opacity: 1;
+  transform: none;
+  border-color: rgba(169, 208, 188, 0.72);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.34);
+}
+
+.pf-slide .hrt {
+  opacity: 0;
+}
+.pf-slide.on .hrt {
+  animation: pfHeart 1.8s ease-out calc(var(--n) * 0.25s) 3;
+}
+@keyframes pfHeart {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.5);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-70px) scale(1.2);
+  }
+}
+
+.pf-slide .count-dot {
+  background: rgba(196, 208, 218, 0.18);
+  transition: background 0.2s;
+}
+.pf-slide.on .count-dot {
+  background: #c4d0da;
+  transition-delay: calc(var(--n) * 0.02s);
+}
+
+.pf-slide .arc {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.3s;
+}
+.pf-slide.on .arc {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.3s 0.2s ease-in-out;
+}
+
+.pf-slide .ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+.pf-slide.on .ping {
+  animation: pfPing 1.4s ease-out 1.4s 3;
+}
+@keyframes pfPing {
+  0% {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+.pf-slide .mate {
+  transform: translate(var(--dx), var(--dy));
+  transition: transform 0.9s cubic-bezier(0.3, 1.3, 0.4, 1);
+}
+.pf-slide.on .mate {
+  transform: none;
+}
+
+.pf-slide .four {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pf-slide.on .four {
+  opacity: 1;
+  transition-delay: 0.8s;
+}
+
+.pf-slide .stack-pill {
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+  transition: transform 0.8s cubic-bezier(0.3, 1.2, 0.4, 1) calc(var(--n) * 0.1s);
+}
+.pf-slide.on .stack-pill {
+  transform: none;
+}
+
+/* Growth pillar SVG hover nudge */
+.pf-area .art-mover {
+  transition: transform 0.8s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.pf-area:hover .art-mover,
+.pf-area.hit .art-mover {
+  transform: translate(var(--mx, 0), var(--my, 0));
+}
+
+/* Elevator CRT scanlines & steel doors */
+.pf-screen-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px
+  );
+}
+
+.pf-door {
+  background: linear-gradient(
+    90deg,
+    #2b3e40,
+    #556d70 46%,
+    #394f51 72%,
+    #243537
+  );
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.pf-floor.open .pf-door-l {
+  transform: translateX(-102%);
+}
+.pf-floor.open .pf-door-r {
+  transform: translateX(102%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-led,
+  .animate-pf-pulse,
+  .animate-cue-bob,
+  .pf-step,
+  .pf-slide,
+  .pf-door {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .pf-story,
+  .pf-proof {
+    height: auto !important;
+  }
+
+  .pf-pin {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .pf-step {
+    position: static !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .pf-door {
+    display: none !important;
+  }
+
+  .pf-ship,
+  .pf-toast,
+  .pf-design-tag,
+  .pf-slide .mate,
+  .pf-slide .stack-pill {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pf-code {
+    width: 7.4ch !important;
+  }
+
+  .pf-slide {
+    opacity: 1 !important;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .pf-slide .hrt,
+  .pf-slide .four {
+    opacity: 1 !important;
+  }
+
+  .pf-slide .arc {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .pf-slide .count-dot {
+    background: #c4d0da !important;
+  }
+}
