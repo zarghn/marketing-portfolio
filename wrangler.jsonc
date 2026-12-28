@@ -1,6 +1,10 @@
-"services": [
-  {
-    "binding": "WORKER_SELF_REFERENCE",
-    "service": "marketing"
-  }
-]
+{
+  "name": "marketing",
+  "compatibility_date": "2026-12-28",
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "marketing"
+    }
+  ]
+}
