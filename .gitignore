@@ -23,3 +23,5 @@ pnpm-debug.log*
 next-env.d.ts
 
 AGENTS.md
+/.wrangler/
+/.open-next/
