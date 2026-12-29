@@ -533,4 +533,24 @@
   .pf-slide .count-dot {
     background: #c4d0da !important;
   }
+
+  }
+/* Static vintage footer backdrop (motion/noise animations removed) */
+.vintage-film-bg {
+  background-image: url("/footer-bg.png");
+  background-size: cover;
+  background-position: 78% 18%;
+  filter: contrast(1.05) saturate(0.85) brightness(0.9);
+}
+
+.vintage-film-grain,
+.vintage-film-scratches {
+  display: none;
+}
+
+.vintage-film-vignette {
+  background:
+    linear-gradient(90deg, rgba(6, 12, 11, 0.92) 0%, rgba(6, 12, 11, 0.72) 44%, rgba(6, 12, 11, 0.22) 76%, rgba(6, 12, 11, 0.55) 100%),
+    linear-gradient(180deg, rgba(6, 12, 11, 0.55) 0%, rgba(6, 12, 11, 0.08) 28%, rgba(6, 12, 11, 0.72) 78%, rgba(5, 10, 9, 0.96) 100%),
+    radial-gradient(ellipse at 62% 38%, transparent 32%, rgba(2, 6, 5, 0.78) 100%);
 }

@@ -74,100 +74,109 @@ export function ContactFooter({ onBackToOffice, onBackToTop }: ContactFooterProp
 
       <footer
         data-sec="contact"
-        className="flex min-h-full flex-col justify-center bg-[radial-gradient(90%_70%_at_50%_0%,#2c4a41_0%,#101e1c_100%)] px-[var(--side)] pt-16 pb-[max(28px,env(safe-area-inset-bottom,0px))] sm:pt-24 sm:pb-8"
+        className="relative isolate flex min-h-[var(--vh,100dvh)] flex-col justify-between overflow-hidden bg-[#08100f] px-[var(--side)] pt-[calc(76px+env(safe-area-inset-top,0px))] pb-[max(24px,env(safe-area-inset-bottom,0px))] sm:pt-28 sm:pb-7"
       >
-        <h2 className="max-w-[19ch] text-[clamp(30px,8vw,84px)] leading-[1.06] font-extrabold tracking-[-0.02em] text-balance">
-          Bring me the noise.
-          <br />
-          Let’s make it a brand.
-        </h2>
-        <p className="mt-3 max-w-[58ch] text-[15.5px] leading-relaxed text-muted sm:mt-4 sm:text-lg">
-          Open to international remote roles as Digital Marketing Manager, Brand Manager, or Head
-          of Marketing.
-        </p>
+        {/* Vintage 1920s/30s cinematic portrait backdrop & film effects */}
+        <div aria-hidden="true" className="vintage-film-bg pointer-events-none absolute -inset-2 -z-30" />
+        <div aria-hidden="true" className="vintage-film-vignette pointer-events-none absolute inset-0 -z-20" />
+        <div aria-hidden="true" className="vintage-film-grain pointer-events-none absolute -inset-4 -z-10" />
+        <div aria-hidden="true" className="vintage-film-scratches pointer-events-none absolute inset-0 -z-10" />
 
-        <div className="mt-7 grid grid-cols-1 gap-6 rounded-[22px] border border-[rgba(196,208,218,0.19)] bg-[#08100f]/55 p-5 shadow-[0_24px_56px_rgba(0,0,0,0.35)] backdrop-blur-md sm:mt-8.5 sm:gap-7 sm:rounded-[26px] sm:p-[clamp(22px,3.4vw,40px)] md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-12">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">Email</p>
-            <a
-              href={buildMailto()}
-              className="mt-2 mb-5 inline-block text-[clamp(16px,4.4vw,34px)] leading-snug font-extrabold break-all underline decoration-sage decoration-2 underline-offset-[6px] transition-colors hover:text-sage sm:mb-5.5 sm:underline-offset-[7px]"
-            >
-              {CONTACT_EMAIL}
-            </a>
-            <div className="flex flex-wrap gap-2 sm:gap-2.5">
-              <a
-                href={buildMailto("Marketing Leadership Role")}
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full border-[1.5px] border-pale bg-pale px-5 py-2.5 text-[14.5px] font-bold text-ink transition hover:-translate-y-0.5 hover:border-white hover:bg-white hover:shadow-[0_10px_26px_rgba(0,0,0,0.35)] sm:min-h-[50px] sm:px-6.5 sm:py-3 sm:text-base"
-              >
-                Start a conversation
-              </a>
-              <button
-                type="button"
-                aria-live="polite"
-                onClick={handleCopy}
-                className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full border-[1.5px] border-[#e6eef0]/45 px-5 py-2.5 text-[14.5px] font-bold transition hover:-translate-y-0.5 hover:border-white hover:bg-white/[0.08] sm:min-h-[50px] sm:px-6 sm:py-3 sm:text-base"
-              >
-                {copyState === "copied" ? (
-                  <>
-                    <Check className="h-4 w-4 text-sage" aria-hidden="true" />
-                    Copied
-                  </>
-                ) : copyState === "fallback" ? (
-                  "Copy from above"
-                ) : (
-                  <>
-                    <Copy className="h-4 w-4" aria-hidden="true" />
-                    Copy email
-                  </>
-                )}
-              </button>
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full border-[1.5px] border-[#e6eef0]/45 px-5 py-2.5 text-[14.5px] font-bold transition hover:-translate-y-0.5 hover:border-white hover:bg-white/[0.08] sm:min-h-[50px] sm:px-6 sm:py-3 sm:text-base"
-              >
-                LinkedIn
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
+        <div className="my-auto py-4 sm:py-6">
+          <h2 className="max-w-[14ch] text-[clamp(32px,7.5vw,82px)] leading-[1.04] font-extrabold tracking-[-0.025em] text-[#eef4f1] text-balance [text-shadow:0_4px_28px_rgba(0,0,0,0.65)]">
+            Bring me the noise.
+            <br />
+            Let’s make it a brand.
+          </h2>
+          <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-[#c3d0cc] [text-shadow:0_2px_14px_rgba(0,0,0,0.75)] sm:mt-5 sm:text-[17.5px]">
+            Open to international remote roles as Digital Marketing Manager, Brand Manager, or Head
+            of Marketing.
+          </p>
 
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
-              What are you hiring or building for?
-            </p>
-            <div className="mt-3 grid gap-2">
-              {[
-                {
-                  subject: "Digital Marketing Manager Role",
-                  label: "Digital Marketing Manager role",
-                },
-                {
-                  subject: "Brand Manager / Head of Marketing",
-                  label: "Brand Manager or Head of Marketing",
-                },
-                {
-                  subject: "Marketing Strategy & Campaign Project",
-                  label: "Strategy, campaign or growth audit",
-                },
-              ].map((topic) => (
+          <div className="mt-8 grid grid-cols-1 gap-6 rounded-[24px] border border-pale/18 bg-[#070d0c]/78 p-5 shadow-[0_28px_64px_rgba(0,0,0,0.58)] backdrop-blur-md sm:mt-10 sm:rounded-[28px] sm:p-[clamp(24px,3.2vw,38px)] md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-0">
+            <div className="md:border-r md:border-pale/15 md:pr-8 lg:pr-10">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Email</p>
+              <a
+                href={buildMailto()}
+                className="mt-2 mb-5 inline-block text-[clamp(16px,4.2vw,32px)] leading-snug font-extrabold break-all text-white underline decoration-pale/75 decoration-2 underline-offset-[6px] transition-colors hover:text-sage hover:decoration-sage sm:mb-6"
+              >
+                {CONTACT_EMAIL}
+              </a>
+              <div className="flex flex-wrap gap-2 sm:gap-2.5">
                 <a
-                  key={topic.label}
-                  href={buildMailto(topic.subject)}
-                  className="flex min-h-[46px] items-center justify-between rounded-xl border border-[rgba(196,208,218,0.19)] bg-white/[0.02] px-4 py-2 font-semibold transition-all hover:border-sage hover:bg-sage/[0.07] hover:pl-5.5"
+                  href={buildMailto("Marketing Leadership Role")}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border-[1.5px] border-[#e2e7e5] bg-[#e2e7e5] px-5 py-2.5 text-[14px] font-bold text-[#0c1614] transition hover:-translate-y-0.5 hover:border-white hover:bg-white hover:shadow-[0_10px_26px_rgba(0,0,0,0.4)] sm:min-h-[48px] sm:px-6 sm:text-[15px]"
                 >
-                  <span>{topic.label}</span>
-                  <ArrowUpRight className="h-4 w-4 text-sage" aria-hidden="true" />
+                  Start a conversation
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
-              ))}
+                <button
+                  type="button"
+                  aria-live="polite"
+                  onClick={handleCopy}
+                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border border-pale/30 bg-white/[0.03] px-4.5 py-2.5 text-[14px] font-semibold text-[#e6eef0] transition hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/[0.08] sm:min-h-[48px] sm:px-5.5 sm:text-[15px]"
+                >
+                  {copyState === "copied" ? (
+                    <>
+                      <Check className="h-4 w-4 text-sage" aria-hidden="true" />
+                      Copied
+                    </>
+                  ) : copyState === "fallback" ? (
+                    "Copy from above"
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4" aria-hidden="true" />
+                      Copy email
+                    </>
+                  )}
+                </button>
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-pale/30 bg-white/[0.03] px-4.5 py-2.5 text-[14px] font-semibold text-[#e6eef0] transition hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/[0.08] sm:min-h-[48px] sm:px-5.5 sm:text-[15px]"
+                >
+                  LinkedIn
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="border-t border-pale/15 pt-5 md:border-t-0 md:pt-0 md:pl-8 lg:pl-10">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                What are you hiring or building for?
+              </p>
+              <div className="mt-3 grid gap-2.5">
+                {[
+                  {
+                    subject: "Digital Marketing Manager Role",
+                    label: "Digital Marketing Manager role",
+                  },
+                  {
+                    subject: "Brand Manager / Head of Marketing",
+                    label: "Brand Manager or Head of Marketing",
+                  },
+                  {
+                    subject: "Marketing Strategy & Campaign Project",
+                    label: "Strategy, campaign or growth audit",
+                  },
+                ].map((topic) => (
+                  <a
+                    key={topic.label}
+                    href={buildMailto(topic.subject)}
+                    className="flex min-h-[44px] items-center justify-between rounded-full border border-pale/22 bg-white/[0.025] px-4.5 py-2 text-[14px] font-semibold text-[#eef4f1] transition-all hover:border-sage hover:bg-sage/[0.09] hover:pl-5.5 sm:text-[15px]"
+                  >
+                    <span>{topic.label}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-pale" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-9 flex flex-wrap items-center justify-between gap-3 border-t border-pale/12 pt-5 text-sm text-muted">
-          <span>Zahra Qorbany · Mashhad, Iran · working remotely worldwide</span>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 text-xs text-muted sm:text-sm">
+          <span>Zahra Qorbani · Mashhad, Iran · working remotely worldwide</span>
           <div className="flex gap-4.5">
             <button
               type="button"
