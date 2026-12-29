@@ -188,14 +188,20 @@ export function RefinementExperience() {
       const ctrl = controllerRef.current;
       if (!ctrl) return;
       const y = e.touches[0].clientY;
-      if (ctrl.isReadyToEnter() && touchPrevY - y > 8) {
+      const dy = touchPrevY - y;
+      if (Math.abs(dy) < 2) return;
+      if (ctrl.isReadyToEnter() && dy > 8) {
         openPortfolio();
         touchPrevY = y;
         return;
       }
-      ctrl.nudgeScroll((touchPrevY - y) * 0.0016);
+      ctrl.nudgeScroll(dy * 0.0016);
       touchPrevY = y;
       e.preventDefault();
+    };
+
+    const onTouchEnd = () => {
+      touchPrevY = null;
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -220,12 +226,14 @@ export function RefinementExperience() {
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [openPortfolio, closePortfolio]);

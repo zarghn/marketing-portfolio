@@ -74,7 +74,7 @@ export const ParticleHeadline = forwardRef<ParticleHeadlineHandle, { reducedMoti
       const baseFace = `800 100px ${fontFamily}`;
       g.font = baseFace;
 
-      const lines = w < 600 && h > 240 ? ["NOISE", "IN.", "BRAND", "OUT."] : ["NOISE IN.", "BRAND OUT."];
+      const lines = w < 480 && h > 210 ? ["NOISE", "IN.", "BRAND", "OUT."] : ["NOISE IN.", "BRAND OUT."];
       const widest = Math.max(...lines.map((l) => g.measureText(l).width)) || 1;
       const size = Math.min((100 * w * (w < 600 ? 0.9 : 0.96)) / widest, h / lines.length);
 
@@ -177,7 +177,7 @@ export const ParticleHeadline = forwardRef<ParticleHeadlineHandle, { reducedMoti
 
         fg.clearRect(0, 0, w, h);
         if (s.ghost) {
-          fg.globalAlpha = (w < 700 ? 0.55 : 0.42) * Math.max(0, 1 - gone * 2.2);
+          fg.globalAlpha = (w < 700 ? 0.68 : 0.42) * Math.max(0, 1 - gone * 2.2);
           fg.drawImage(s.ghost, 0, 0, w, h);
         }
 
@@ -251,7 +251,7 @@ export const ParticleHeadline = forwardRef<ParticleHeadlineHandle, { reducedMoti
           stateRef.current.fy = -999;
           stateRef.current.active = true;
         }}
-        className="relative min-h-[170px] flex-[1_1_220px] touch-pan-y"
+        className="relative min-h-[130px] flex-[1_1_155px] touch-pan-y sm:min-h-[170px] sm:flex-[1_1_220px]"
       >
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
       </div>

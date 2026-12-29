@@ -99,15 +99,15 @@ export function GrowthPillars({ highlightedIndex, onJumpToJob }: GrowthPillarsPr
   return (
     <section
       data-sec="skills"
-      className="px-[var(--side)] py-[clamp(72px,10vw,124px)]"
+      className="px-[var(--side)] py-[clamp(52px,8vw,124px)]"
     >
-      <span className="mb-3 inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-sage">
+      <span className="mb-2.5 inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-sage sm:mb-3">
         Core Marketing Architecture
       </span>
-      <h2 className="text-[clamp(36px,5.4vw,66px)] leading-[1.08] font-extrabold tracking-[-0.02em]">
+      <h2 className="text-[clamp(28px,7vw,66px)] leading-[1.08] font-extrabold tracking-[-0.02em]">
         How I build growth
       </h2>
-      <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-muted">
+      <p className="mt-3 max-w-[58ch] text-[15.5px] leading-relaxed text-muted sm:mt-4 sm:text-lg">
         Every channel, campaign, and budget decision runs on one connected system—from competitive
         positioning to performance attribution.
       </p>
@@ -128,7 +128,7 @@ export function GrowthPillars({ highlightedIndex, onJumpToJob }: GrowthPillarsPr
               <svg
                 viewBox="0 0 320 96"
                 aria-hidden="true"
-                className="h-24 w-full rounded-[14px] border border-white/[0.04] bg-black/25 text-[var(--a)]"
+                className="h-20 w-full rounded-[14px] border border-white/[0.04] bg-black/25 text-[var(--a)] sm:h-24"
               >
                 <PillarArt artKey={pillar.artKey} />
               </svg>
@@ -146,7 +146,7 @@ export function GrowthPillars({ highlightedIndex, onJumpToJob }: GrowthPillarsPr
                 {pillar.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="rounded-[9px] border border-pale/12 bg-pale/[0.08] px-3 py-1.5 text-sm leading-snug"
+                    className="rounded-[9px] border border-pale/12 bg-pale/[0.08] px-2.5 py-1 text-[12.5px] leading-snug sm:px-3 sm:py-1.5 sm:text-sm"
                   >
                     {skill}
                   </li>

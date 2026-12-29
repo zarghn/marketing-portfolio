@@ -40,8 +40,8 @@ export function ContactFooter({ onBackToOffice, onBackToTop }: ContactFooterProp
 
   return (
     <>
-      <section className="px-[var(--side)] py-[clamp(72px,10vw,124px)]">
-        <h2 className="text-[clamp(36px,5.4vw,66px)] leading-[1.08] font-extrabold tracking-[-0.02em]">
+      <section className="px-[var(--side)] py-[clamp(52px,8vw,124px)]">
+        <h2 className="text-[clamp(28px,7vw,66px)] leading-[1.08] font-extrabold tracking-[-0.02em]">
           Education &amp; Languages
         </h2>
         <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16">
@@ -74,31 +74,31 @@ export function ContactFooter({ onBackToOffice, onBackToTop }: ContactFooterProp
 
       <footer
         data-sec="contact"
-        className="flex min-h-full flex-col justify-center bg-[radial-gradient(90%_70%_at_50%_0%,#2c4a41_0%,#101e1c_100%)] px-[var(--side)] pt-24 pb-8"
+        className="flex min-h-full flex-col justify-center bg-[radial-gradient(90%_70%_at_50%_0%,#2c4a41_0%,#101e1c_100%)] px-[var(--side)] pt-16 pb-[max(28px,env(safe-area-inset-bottom,0px))] sm:pt-24 sm:pb-8"
       >
-        <h2 className="max-w-[19ch] text-[clamp(40px,min(6.4vw,10vh),84px)] leading-[1.06] font-extrabold tracking-[-0.02em] text-balance">
+        <h2 className="max-w-[19ch] text-[clamp(30px,8vw,84px)] leading-[1.06] font-extrabold tracking-[-0.02em] text-balance">
           Bring me the noise.
           <br />
           Let’s make it a brand.
         </h2>
-        <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-muted">
+        <p className="mt-3 max-w-[58ch] text-[15.5px] leading-relaxed text-muted sm:mt-4 sm:text-lg">
           Open to international remote roles as Digital Marketing Manager, Brand Manager, or Head
           of Marketing.
         </p>
 
-        <div className="mt-8.5 grid grid-cols-1 gap-7 rounded-[26px] border border-[rgba(196,208,218,0.19)] bg-[#08100f]/55 p-[clamp(22px,3.4vw,40px)] shadow-[0_24px_56px_rgba(0,0,0,0.35)] backdrop-blur-md md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-12">
+        <div className="mt-7 grid grid-cols-1 gap-6 rounded-[22px] border border-[rgba(196,208,218,0.19)] bg-[#08100f]/55 p-5 shadow-[0_24px_56px_rgba(0,0,0,0.35)] backdrop-blur-md sm:mt-8.5 sm:gap-7 sm:rounded-[26px] sm:p-[clamp(22px,3.4vw,40px)] md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-12">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">Email</p>
             <a
               href={buildMailto()}
-              className="mt-2 mb-5.5 inline-block text-[clamp(18px,2.7vw,34px)] leading-snug font-extrabold break-all underline decoration-sage decoration-2 underline-offset-[7px] transition-colors hover:text-sage"
+              className="mt-2 mb-5 inline-block text-[clamp(16px,4.4vw,34px)] leading-snug font-extrabold break-all underline decoration-sage decoration-2 underline-offset-[6px] transition-colors hover:text-sage sm:mb-5.5 sm:underline-offset-[7px]"
             >
               {CONTACT_EMAIL}
             </a>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2 sm:gap-2.5">
               <a
                 href={buildMailto("Marketing Leadership Role")}
-                className="inline-flex min-h-[50px] items-center justify-center rounded-full border-[1.5px] border-pale bg-pale px-6.5 py-3 text-base font-bold text-ink transition hover:-translate-y-0.5 hover:border-white hover:bg-white hover:shadow-[0_10px_26px_rgba(0,0,0,0.35)]"
+                className="inline-flex min-h-[46px] items-center justify-center rounded-full border-[1.5px] border-pale bg-pale px-5 py-2.5 text-[14.5px] font-bold text-ink transition hover:-translate-y-0.5 hover:border-white hover:bg-white hover:shadow-[0_10px_26px_rgba(0,0,0,0.35)] sm:min-h-[50px] sm:px-6.5 sm:py-3 sm:text-base"
               >
                 Start a conversation
               </a>
@@ -106,7 +106,7 @@ export function ContactFooter({ onBackToOffice, onBackToTop }: ContactFooterProp
                 type="button"
                 aria-live="polite"
                 onClick={handleCopy}
-                className="inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-2 rounded-full border-[1.5px] border-[#e6eef0]/45 px-6 py-3 text-base font-bold transition hover:-translate-y-0.5 hover:border-white hover:bg-white/[0.08]"
+                className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full border-[1.5px] border-[#e6eef0]/45 px-5 py-2.5 text-[14.5px] font-bold transition hover:-translate-y-0.5 hover:border-white hover:bg-white/[0.08] sm:min-h-[50px] sm:px-6 sm:py-3 sm:text-base"
               >
                 {copyState === "copied" ? (
                   <>
@@ -126,7 +126,7 @@ export function ContactFooter({ onBackToOffice, onBackToTop }: ContactFooterProp
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[50px] items-center justify-center gap-1.5 rounded-full border-[1.5px] border-[#e6eef0]/45 px-6 py-3 text-base font-bold transition hover:-translate-y-0.5 hover:border-white hover:bg-white/[0.08]"
+                className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full border-[1.5px] border-[#e6eef0]/45 px-5 py-2.5 text-[14.5px] font-bold transition hover:-translate-y-0.5 hover:border-white hover:bg-white/[0.08] sm:min-h-[50px] sm:px-6 sm:py-3 sm:text-base"
               >
                 LinkedIn
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

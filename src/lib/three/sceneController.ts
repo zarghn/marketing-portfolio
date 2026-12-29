@@ -46,7 +46,6 @@ export class OfficeSceneController {
   private envTexture: THREE.Texture;
   private screens: THREE.Mesh[];
   private spotLight: THREE.SpotLight;
-  private lampLight: THREE.PointLight;
   private clockTimer: number;
 
   private width: number;
@@ -129,7 +128,6 @@ export class OfficeSceneController {
     const built = buildOfficeWorld(this.scene, this.renderer, this.crt);
     this.screens = built.screens;
     this.spotLight = built.spotLight;
-    this.lampLight = built.lampLight;
     this.clockTimer = window.setInterval(built.syncClock, 15000);
 
     // Static shadow map bake — furniture never moves
@@ -235,8 +233,11 @@ export class OfficeSceneController {
     this.camera.lookAt(this.lookTarget);
     this.camera.updateMatrixWorld();
 
-    const nx = Math.random() * 1.62 - 0.81;
-    const ny = Math.random() * 1.48 - 0.74;
+    const isPortrait = this.width / this.height < 0.85;
+    const xSpread = isPortrait ? 0.66 : 0.76;
+    const ySpread = isPortrait ? 0.44 : 0.54;
+    const nx = (Math.random() * 2 - 1) * xSpread;
+    const ny = (Math.random() * 2 - 1) * ySpread;
     const d = (4.6 + Math.random() * 3.8) * this.scaleFactor;
 
     this.tmpVec.set(nx, ny, 0.5).unproject(this.camera).sub(this.camera.position).normalize();
@@ -255,7 +256,7 @@ export class OfficeSceneController {
     const aspect = this.width / this.height;
     this.camera.aspect = aspect;
     // Narrow telephoto FOV keeps the office reading almost isometric
-    const rawFov = 26 + clamp01((1 - aspect) / 0.44) * 14;
+    const rawFov = 26 + clamp01((1 - aspect) / 0.52) * 23;
     this.baseFov =
       (2 * Math.atan(Math.tan((rawFov * Math.PI) / 360) / this.scaleFactor) * 180) / Math.PI;
     this.camera.fov = this.baseFov;
@@ -296,7 +297,7 @@ export class OfficeSceneController {
   };
 
   private handleWindowPointerMove = (e: PointerEvent) => {
-    if (this.pfTarget === 1) return;
+    if (this.pfTarget === 1 || e.pointerType !== "mouse") return;
     const rc = this.container.getBoundingClientRect();
     this.tx = ((e.clientX - rc.left) / rc.width - 0.5) * 2;
     this.ty = ((e.clientY - rc.top) / rc.height - 0.5) * 2;
@@ -412,7 +413,6 @@ export class OfficeSceneController {
 
     if (!this.reducedMotion) {
       this.spotLight.intensity = (0.06 + Math.sin(t * 23) * 0.002) * Math.PI;
-      this.lampLight.intensity = (0.92 + Math.sin(t * 3.1) * 0.03) * Math.PI;
     }
 
     if (now - this.lastScreenTick > 140) {

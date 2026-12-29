@@ -9,7 +9,6 @@ import {
 export interface OfficeBuildResult {
   screens: THREE.Mesh[];
   spotLight: THREE.SpotLight;
-  lampLight: THREE.PointLight;
   syncClock: () => void;
 }
 
@@ -290,9 +289,7 @@ export function buildOfficeWorld(
   fillLight.position.set(6, 4, -2);
   scene.add(fillLight);
 
-  const lampLight = new THREE.PointLight(0xffd29a, 1.1 * PI, 2.4, 1.6);
-  lampLight.position.set(0.5, 1.1, 0.4);
-  scene.add(lampLight);
+  // Desk lamp point light removed
 
   const screenLight = new THREE.PointLight(0x6d94ff, 0.8 * PI, 2.6, 1.6);
   screenLight.position.set(1.2, 1.0, 1.05);
@@ -343,7 +340,7 @@ export function buildOfficeWorld(
     roughness: 0.4,
     side: THREE.DoubleSide,
   });
-  const bulbM = new THREE.MeshBasicMaterial({ color: 0xffe6b4 });
+  const bulbM = std(0x9ea39d, 0.55);
   const ledM = new THREE.MeshBasicMaterial({ color: 0x7dffb0 });
   const glassM = new THREE.MeshStandardMaterial({
     color: 0x3a403d,
@@ -614,7 +611,7 @@ export function buildOfficeWorld(
     lamp.position.set(0.5, 0.765, 0.4);
     g.add(lamp);
 
-    addDecal(0.62, 0.62, 0xffc27a, 0.34, 0.52, 0.772, 0.45, true, g);
+    // Desk lamp warm glow decal removed
     addDecal(0.7, 0.5, 0x5c8dff, 0.22, 1.3, 0.771, 0.84, true, g);
     addDecal(2.1, 1.25, 0x000000, 0.55, 1.15, 0.004, 0.56, false, g);
 
@@ -779,5 +776,5 @@ export function buildOfficeWorld(
   addBox(1.56, 0.96, 0.025, std(0x9aa0a0, 0.5), 1.6, 1.7, -WC + 0.045, scene, false);
   addBox(1.5, 0.9, 0.03, std(0xe2e4e0, 0.35), 1.6, 1.7, -WC + 0.06, scene, false);
 
-  return { screens, spotLight, lampLight, syncClock };
+  return { screens, spotLight, syncClock };
 }

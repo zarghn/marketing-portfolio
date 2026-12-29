@@ -227,7 +227,7 @@ export function PortfolioOverlay({
 
       for (let f = 0; f < m.floorTops.length; f++) {
         const ft = m.floorTops[f] - top;
-        if (ft < m.vh * 0.78) nextOpened.add(f);
+        if (ft < m.vh * 0.88) nextOpened.add(f);
         if (ft < m.vh * 0.45) floorIdx = f;
       }
 
@@ -387,38 +387,44 @@ export function PortfolioOverlay({
       }}
       onTouchMove={(e) => {
         if (!open || touchStartYRef.current == null) return;
-        if (e.touches[0].clientY - touchStartYRef.current > 75 && canExitAtTop()) {
+        if (e.touches[0].clientY - touchStartYRef.current > 125 && canExitAtTop()) {
+          touchStartYRef.current = null;
           onClose();
         }
+      }}
+      onTouchEnd={() => {
+        touchStartYRef.current = null;
       }}
     >
       {/* Floating glass nav */}
       <nav
         aria-label="Portfolio sections"
-        className="absolute top-[calc(12px+env(safe-area-inset-top,0px))] left-1/2 z-[8] flex max-w-[calc(100vw-16px)] -translate-x-1/2 items-center gap-0.5 overflow-hidden rounded-full border border-pale/22 bg-[#0b1413]/86 p-1 whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_14px_36px_rgba(0,0,0,0.48)] backdrop-blur-xl sm:p-1.5"
+        className="absolute top-[calc(10px+env(safe-area-inset-top,0px))] left-1/2 z-[8] flex w-max max-w-[calc(100vw-16px)] -translate-x-1/2 items-center gap-1 overflow-hidden rounded-full border border-pale/22 bg-[#0b1413]/90 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_14px_36px_rgba(0,0,0,0.48)] backdrop-blur-xl sm:top-[calc(12px+env(safe-area-inset-top,0px))] sm:p-1.5"
       >
-        {NAV_ITEMS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            aria-current={activeNav === item.id ? "true" : undefined}
-            onClick={() => handleNavJump(item.id)}
-            className={cn(
-              "min-h-9 cursor-pointer rounded-full px-2 py-1.5 text-[12px] font-semibold transition-colors sm:min-h-10 sm:px-3.5 sm:text-[13.5px]",
-              activeNav === item.id
-                ? "bg-pale/16 text-white"
-                : "text-muted hover:bg-pale/16 hover:text-white"
-            )}
-          >
-            {item.label}
-          </button>
-        ))}
+        <div className="no-scrollbar flex min-w-0 items-center gap-0.5 overflow-x-auto whitespace-nowrap">
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-current={activeNav === item.id ? "true" : undefined}
+              onClick={() => handleNavJump(item.id)}
+              className={cn(
+                "min-h-9 shrink-0 cursor-pointer rounded-full px-2.5 py-1.5 text-[11.5px] font-semibold transition-colors sm:min-h-10 sm:px-3.5 sm:text-[13.5px]",
+                activeNav === item.id
+                  ? "bg-pale/16 text-white"
+                  : "text-muted hover:bg-pale/16 hover:text-white"
+              )}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
 
         <button
           type="button"
           onClick={onClose}
           aria-label="Back to office"
-          className="ml-1 min-h-9 cursor-pointer rounded-full bg-pale px-2.5 py-1.5 text-[12px] font-semibold text-ink transition-colors hover:bg-white sm:min-h-10 sm:px-3.5 sm:text-[13.5px]"
+          className="min-h-9 shrink-0 cursor-pointer rounded-full bg-pale px-3 py-1.5 text-[11.5px] font-semibold whitespace-nowrap text-ink transition-colors hover:bg-white sm:ml-0.5 sm:min-h-10 sm:px-3.5 sm:text-[13.5px]"
         >
           <span className="hidden md:inline">Back to office</span>
           <span className="md:hidden">Office</span>
@@ -427,7 +433,7 @@ export function PortfolioOverlay({
         <span
           ref={progRef}
           aria-hidden="true"
-          className="absolute right-5 bottom-0 left-5 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#74d9ab] to-sage will-change-transform"
+          className="pointer-events-none absolute right-5 bottom-0 left-5 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#74d9ab] to-sage will-change-transform"
         />
       </nav>
 
@@ -445,7 +451,7 @@ export function PortfolioOverlay({
           {/* Hero */}
           <header
             data-sec="top"
-            className="relative isolate flex min-h-[var(--vh,100dvh)] flex-col justify-between gap-4.5 bg-[radial-gradient(95%_75%_at_50%_28%,#2c4741_0%,#172a27_46%,#0d1615_100%)] px-[var(--side)] pt-[calc(78px+env(safe-area-inset-top,0px))] pb-6 text-center"
+            className="relative isolate flex min-h-[var(--vh,100dvh)] flex-col justify-between gap-3.5 bg-[radial-gradient(95%_75%_at_50%_28%,#2c4741_0%,#172a27_46%,#0d1615_100%)] px-[var(--side)] pt-[calc(66px+env(safe-area-inset-top,0px))] pb-5 text-center sm:gap-4.5 sm:pt-[calc(78px+env(safe-area-inset-top,0px))] sm:pb-6"
           >
             <div
               aria-hidden="true"
@@ -461,46 +467,46 @@ export function PortfolioOverlay({
 
             <ParticleHeadline ref={headlineRef} reducedMotion={reducedMotion} />
 
-            <div className="flex flex-col items-center gap-3.5">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-sage">
+            <div className="flex flex-col items-center gap-2.5 sm:gap-3.5">
+              <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-sage sm:text-xs sm:tracking-[0.16em]">
                 Zahra Qorbany · Digital Marketing Manager &amp; Brand Strategist
               </p>
-              <p className="max-w-[48ch] text-[clamp(18px,2.1vw,25px)] leading-[1.42] font-semibold text-balance">
+              <p className="max-w-[46ch] text-[clamp(15.5px,4vw,25px)] leading-[1.45] font-semibold text-balance sm:max-w-[48ch] sm:leading-[1.42]">
                 I turn business goals into full-funnel marketing strategies, high-converting
                 campaigns, and sharp brand positioning built for measurable growth.
               </p>
-              <div className="flex flex-wrap justify-center gap-2.5">
+              <div className="flex w-full max-w-[420px] flex-col justify-center gap-2 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:gap-2.5">
                 <button
                   type="button"
                   onClick={() => handleNavJump("contact")}
-                  className="inline-flex min-h-[50px] cursor-pointer items-center justify-center rounded-full border-[1.5px] border-pale bg-pale px-6.5 py-3 text-base font-bold text-ink transition hover:-translate-y-0.5 hover:border-white hover:bg-white hover:shadow-[0_10px_26px_rgba(0,0,0,0.35)]"
+                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-full border-[1.5px] border-pale bg-pale px-5 py-2.5 text-[14.5px] font-bold text-ink transition hover:-translate-y-0.5 hover:border-white hover:bg-white hover:shadow-[0_10px_26px_rgba(0,0,0,0.35)] sm:min-h-[50px] sm:w-auto sm:px-6.5 sm:py-3 sm:text-base"
                 >
                   Let’s grow your brand
                 </button>
                 <button
                   type="button"
                   onClick={() => handleNavJump("playbook")}
-                  className="inline-flex min-h-[50px] cursor-pointer items-center justify-center rounded-full border-[1.5px] border-[#e6eef0]/45 px-6.5 py-3 text-base font-bold transition hover:-translate-y-0.5 hover:border-white hover:bg-white/[0.08]"
+                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-full border-[1.5px] border-[#e6eef0]/45 px-5 py-2.5 text-[14.5px] font-bold transition hover:-translate-y-0.5 hover:border-white hover:bg-white/[0.08] sm:min-h-[50px] sm:w-auto sm:px-6.5 sm:py-3 sm:text-base"
                 >
                   See my 10 deliverables
                 </button>
               </div>
             </div>
 
-            <div className="mt-2 grid grid-cols-2 gap-2 text-left md:grid-cols-4 md:gap-2.5">
+            <div className="mt-1 grid grid-cols-2 gap-2 text-left sm:mt-2 md:grid-cols-4 md:gap-2.5">
               {HERO_BINS.map((bin, idx) => (
                 <button
                   key={bin.title}
                   type="button"
                   onClick={() => handlePillarJump(idx)}
-                  className="cursor-pointer rounded-2xl border border-[rgba(196,208,218,0.19)] bg-[#e8edef]/[0.045] p-3 backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:border-sage hover:bg-[#e8edef]/[0.11] md:p-4"
+                  className="cursor-pointer rounded-2xl border border-[rgba(196,208,218,0.19)] bg-[#e8edef]/[0.045] p-2.5 backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:border-sage hover:bg-[#e8edef]/[0.11] sm:p-3 md:p-4"
                 >
-                  <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] text-sage/85">
+                  <div className="mb-1 flex items-center justify-between font-mono text-[10px] text-sage/85 sm:mb-1.5 sm:text-[11px]">
                     <span>0{idx + 1}</span>
                     <span aria-hidden="true">↗</span>
                   </div>
-                  <b className="block text-[15px] leading-snug md:text-[17px]">{bin.title}</b>
-                  <span className="mt-0.5 block text-xs leading-snug text-muted md:text-[13px]">
+                  <b className="block text-[13.5px] leading-snug sm:text-[15px] md:text-[17px]">{bin.title}</b>
+                  <span className="mt-0.5 block text-[11px] leading-snug text-muted sm:text-xs md:text-[13px]">
                     {bin.subtitle}
                   </span>
                 </button>
@@ -509,13 +515,13 @@ export function PortfolioOverlay({
           </header>
 
           {/* Crossed scroll ribbons */}
-          <div className="relative h-[196px] overflow-hidden" aria-hidden="true">
-            <div className="absolute top-[70px] -left-[5%] w-[110%] rotate-[2.5deg] overflow-hidden bg-[#243946] py-3 text-[clamp(22px,3vw,36px)] font-extrabold whitespace-nowrap text-pale">
+          <div className="relative h-[132px] overflow-hidden sm:h-[196px]" aria-hidden="true">
+            <div className="absolute top-[46px] -left-[5%] w-[110%] rotate-[2.5deg] overflow-hidden bg-[#243946] py-2 text-[clamp(16px,4.5vw,36px)] font-extrabold whitespace-nowrap text-pale sm:top-[70px] sm:py-3">
               <div ref={ribbonBackRef} className="inline-block will-change-transform">
                 {ribbonBackText}
               </div>
             </div>
-            <div className="absolute top-[70px] -left-[5%] w-[110%] -rotate-[3deg] overflow-hidden bg-sage py-3 text-[clamp(22px,3vw,36px)] font-extrabold whitespace-nowrap text-ink shadow-[0_12px_30px_rgba(0,0,0,0.35)]">
+            <div className="absolute top-[46px] -left-[5%] w-[110%] -rotate-[3deg] overflow-hidden bg-sage py-2 text-[clamp(16px,4.5vw,36px)] font-extrabold whitespace-nowrap text-ink shadow-[0_12px_30px_rgba(0,0,0,0.35)] sm:top-[70px] sm:py-3">
               <div ref={ribbonFrontRef} className="inline-block will-change-transform">
                 {ribbonFrontText}
               </div>

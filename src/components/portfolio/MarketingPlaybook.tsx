@@ -33,15 +33,15 @@ export function MarketingPlaybook({ onLayoutChange }: { onLayoutChange: () => vo
   return (
     <section
       data-sec="playbook"
-      className="border-y border-[rgba(196,208,218,0.19)] bg-gradient-to-b from-[#101d1c] via-[#14242a] to-[#111f1e] px-[var(--side)] py-[clamp(72px,10vw,124px)]"
+      className="border-y border-[rgba(196,208,218,0.19)] bg-gradient-to-b from-[#101d1c] via-[#14242a] to-[#111f1e] px-[var(--side)] py-[clamp(52px,8vw,124px)]"
     >
-      <span className="mb-3 inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-sage">
+      <span className="mb-2.5 inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-sage sm:mb-3">
         Leadership Scope &amp; Executive Outputs
       </span>
-      <h2 className="text-[clamp(36px,5.4vw,66px)] leading-[1.08] font-extrabold tracking-[-0.02em]">
+      <h2 className="text-[clamp(28px,7vw,66px)] leading-[1.08] font-extrabold tracking-[-0.02em]">
         Roles &amp; Deliverables
       </h2>
-      <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-muted">
+      <p className="mt-3 max-w-[58ch] text-[15.5px] leading-relaxed text-muted sm:mt-4 sm:text-lg">
         The exact strategic ownership and tangible marketing documents you can expect from day
         one—built for senior marketing leadership.
       </p>
@@ -79,7 +79,7 @@ export function MarketingPlaybook({ onLayoutChange }: { onLayoutChange: () => vo
         <div
           role="tablist"
           aria-label="Filter deliverables"
-          className="flex flex-wrap gap-1.5 rounded-full border border-[rgba(196,208,218,0.19)] bg-[#060e0d]/55 p-1.5"
+          className="grid w-full grid-cols-2 gap-1.5 rounded-2xl border border-[rgba(196,208,218,0.19)] bg-[#060e0d]/55 p-1.5 sm:flex sm:w-auto sm:flex-wrap sm:rounded-full"
         >
           {FILTERS.map((f) => {
             const active = filter === f.value;
@@ -91,7 +91,7 @@ export function MarketingPlaybook({ onLayoutChange }: { onLayoutChange: () => vo
                 aria-selected={active}
                 onClick={() => handleFilter(f.value)}
                 className={cn(
-                  "min-h-9 cursor-pointer rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors",
+                  "min-h-9 cursor-pointer rounded-xl px-3 py-1.5 text-[12px] font-semibold transition-colors sm:rounded-full sm:px-4 sm:text-[13px]",
                   active ? "bg-sage text-ink" : "text-muted hover:text-white"
                 )}
               >
@@ -106,7 +106,7 @@ export function MarketingPlaybook({ onLayoutChange }: { onLayoutChange: () => vo
         {visibleDeliverables.map((doc) => (
           <article
             key={doc.code}
-            className="flex items-start gap-4 rounded-[18px] border border-[rgba(196,208,218,0.19)] bg-[#101e1c]/75 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sage/65 hover:bg-[#162a27]/85"
+            className="flex flex-col items-start gap-2.5 rounded-[18px] border border-[rgba(196,208,218,0.19)] bg-[#101e1c]/75 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-sage/65 hover:bg-[#162a27]/85 sm:flex-row sm:gap-4 sm:p-5"
           >
             <span className="flex-none rounded-lg border border-sage/35 bg-sage/[0.08] px-2.5 py-1 font-mono text-[11px] font-semibold tracking-[0.08em] text-sage">
               {doc.code}

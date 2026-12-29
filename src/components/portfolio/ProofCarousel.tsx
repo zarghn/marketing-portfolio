@@ -96,11 +96,11 @@ function ProofVisual({
         >
           <b
             ref={countNumberRef}
-            className="text-[clamp(38px,6vw,72px)] leading-none font-extrabold text-sage tabular-nums"
+            className="text-[clamp(32px,8.5vw,72px)] leading-none font-extrabold text-sage tabular-nums"
           >
             500,000+
           </b>
-          <div className="grid w-full max-w-[380px] grid-cols-[repeat(20,1fr)] gap-1.5">
+          <div className="grid w-full max-w-[380px] grid-cols-[repeat(20,1fr)] gap-1 sm:gap-1.5">
             {Array.from({ length: 60 }, (_, idx) => (
               <i
                 key={idx}
@@ -188,13 +188,13 @@ function ProofVisual({
       return (
         <div
           aria-hidden="true"
-          className="flex flex-col items-center justify-center gap-1.5"
+          className="flex flex-col items-center justify-center gap-1 py-2 sm:gap-1.5"
         >
           {STACK_PILLS.map(([label, x, y, rot], idx) => (
             <span
               key={label}
               className={cn(
-                "stack-pill rounded-full px-4.5 py-1 text-[clamp(13px,1.7vw,17px)] leading-normal font-bold text-ink",
+                "stack-pill rounded-full px-3 py-0.5 text-[11.5px] leading-normal font-bold text-ink sm:px-4.5 sm:py-1 sm:text-[clamp(13px,1.7vw,17px)]",
                 idx % 2 === 1 ? "bg-sage" : "bg-pale"
               )}
               style={{
@@ -223,28 +223,28 @@ export function ProofCarousel({
     <section
       ref={sectionRef}
       data-sec="why"
-      className="pf-proof h-[calc(var(--vh,700px)*3.4)] bg-slate-deep"
+      className="pf-proof h-[calc(var(--vh,700px)*2.8)] bg-slate-deep md:h-[calc(var(--vh,700px)*3.4)]"
     >
-      <div className="pf-pin sticky top-0 flex h-[var(--vh,700px)] flex-col justify-center gap-6 overflow-hidden pt-16">
-        <div className="flex items-baseline justify-between gap-5 px-[var(--side)]">
-          <h2 className="text-[clamp(36px,5.4vw,66px)] leading-[1.08] font-extrabold tracking-[-0.02em]">
+      <div className="pf-pin sticky top-0 flex h-[var(--vh,700px)] flex-col justify-center gap-4 overflow-hidden pt-14 sm:gap-6 sm:pt-16">
+        <div className="flex items-baseline justify-between gap-3 px-[var(--side)] sm:gap-5">
+          <h2 className="text-[clamp(28px,7vw,66px)] leading-[1.08] font-extrabold tracking-[-0.02em]">
             Proof of growth
           </h2>
-          <p aria-hidden="true" className="text-lg text-muted tabular-nums">
-            <b className="text-[34px] text-sage">{activeSlide + 1}</b> / {PROOF_ITEMS.length}
+          <p aria-hidden="true" className="shrink-0 text-sm text-muted tabular-nums sm:text-lg">
+            <b className="text-[24px] text-sage sm:text-[34px]">{activeSlide + 1}</b> / {PROOF_ITEMS.length}
           </p>
         </div>
 
         <ul
           ref={trackRef}
-          className="flex w-max gap-5 px-[var(--side)] will-change-transform"
+          className="flex w-max gap-3.5 px-[var(--side)] will-change-transform sm:gap-5"
         >
           {PROOF_ITEMS.map((item, idx) => (
             <li
               key={item.id}
               onClick={() => onSelectSlide(idx)}
               className={cn(
-                "pf-slide flex h-[min(460px,calc(var(--vh,700px)-220px))] min-h-[300px] w-[min(82vw,600px)] flex-col gap-4.5 rounded-[26px] border border-[rgba(196,208,218,0.19)] p-[clamp(18px,2.6vw,30px)]",
+                "pf-slide flex h-[min(420px,calc(var(--vh,700px)-185px))] min-h-[260px] w-[min(86vw,600px)] flex-col gap-3 rounded-[22px] border border-[rgba(196,208,218,0.19)] p-4 sm:h-[min(460px,calc(var(--vh,700px)-220px))] sm:min-h-[300px] sm:w-[min(82vw,600px)] sm:gap-4.5 sm:rounded-[26px] sm:p-[clamp(18px,2.6vw,30px)]",
                 idx % 2 === 1
                   ? "bg-gradient-to-br from-[#254138] to-[#1c322b]"
                   : "bg-gradient-to-br from-[#243b47] to-[#1c2e38]",
@@ -254,7 +254,7 @@ export function ProofCarousel({
               <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-2xl border border-white/[0.04] bg-[#06100f]/50">
                 <ProofVisual id={item.id} countNumberRef={countNumberRef} />
               </div>
-              <p className="text-[clamp(20px,2.5vw,30px)] leading-[1.26] font-extrabold">
+              <p className="text-[clamp(16px,4.2vw,30px)] leading-[1.3] font-extrabold sm:leading-[1.26]">
                 {item.text}
               </p>
             </li>
